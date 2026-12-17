@@ -1,0 +1,281 @@
+:root {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --whatsapp: #16a34a;
+  --whatsapp-hover: #15803d;
+  --dark-bg: #0f172a;
+  --light-bg: #f8fafc;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --shadow-sm: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+.contact-page {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-main);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+.contact-page .container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.contact-page .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.contact-page .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.contact-page .eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.contact-section {
+  margin-top: -500px;
+  padding: 90px 0;
+  background: var(--light-bg);
+}
+
+.contact-page .section-header {
+  font-size: 20px;
+  text-align: justify;
+  max-width: 1300px;
+  margin: 0 auto 56px;
+}
+
+.contact-page .section-header h2 {
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: var(--dark-bg);
+  margin: 0 0 14px;
+}
+
+.contact-page .section-subtitle {
+  color: var(--text-muted);
+  font-size: 1.06rem;
+  margin: 0;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.contact-info-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-box {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.info-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.info-box h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--dark-bg);
+  margin: 0 0 8px;
+}
+
+.info-box p {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  margin: 0 0 14px;
+}
+
+.whatsapp-direct-btn {
+  display: inline-block;
+  background: #ecfdf5;
+  color: var(--whatsapp);
+  border: 1px solid #bbf7d0;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.whatsapp-direct-btn:hover {
+  background: var(--whatsapp);
+  color: #ffffff;
+}
+
+.contact-link {
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 0.98rem;
+}
+
+.contact-link:hover {
+  text-decoration: underline;
+}
+
+.hours-badge {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--light-bg);
+  color: var(--text-main);
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+}
+
+.contact-form-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  box-shadow: var(--shadow-sm);
+}
+
+.contact-form-card h3 {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--dark-bg);
+  margin: 0 0 8px;
+}
+
+.form-intro {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+  margin: 0 0 28px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--dark-bg);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-color);
+  font-family: inherit;
+  font-size: 0.96rem;
+  color: var(--text-main);
+  background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.submit-whatsapp-btn {
+  background: var(--whatsapp);
+  color: #ffffff;
+  border: none;
+  padding: 15px 28px;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease;
+  margin-top: 6px;
+}
+
+.submit-whatsapp-btn:hover:not(:disabled) {
+  background: var(--whatsapp-hover);
+  transform: translateY(-2px);
+}
+
+.submit-whatsapp-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.submit-note {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin: 4px 0 0;
+  text-align: center;
+}
+
+.submit-note a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form-card {
+    padding: 28px 20px;
+  }
+}

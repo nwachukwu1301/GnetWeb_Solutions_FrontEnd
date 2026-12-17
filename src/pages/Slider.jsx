@@ -1,59 +1,48 @@
 // Import Swiper React components
+// 
+
+
+import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-// Import Swiper styles
+import { Navigation, Pagination, Autoplay } from 'swiper/modules';
+
 import 'swiper/css';
-import { Navigation, Pagination, Autoplay } from 'swiper/modules'; // Import modules
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
+
 import banner1 from './img/coding01.jpg';
 import banner2 from './img/coding1.jpg';
 import banner3 from './img/coding2.jpg';
 import banner4 from './img/board_members.jpg';
 
+const slides = [
+  { id: 1, image: banner1, alt: 'Coding workspace 1' },
+  { id: 2, image: banner2, alt: 'Coding workspace 2' },
+  { id: 3, image: banner3, alt: 'Web development screen' },
+  { id: 4, image: banner4, alt: 'GnetWeb Solutions board members' },
+];
 
-export default () => {
+const Slider = () => {
   return (
     <Swiper
-      spaceBetween={10}
+      className="hero-swiper"
+      spaceBetween={16}
       slidesPerView={1}
-      modules={[Navigation, Pagination, Autoplay]} // Register modules
-      navigation pagination={{ clickable: true }}
-      autoplay={{ delay: 2500 }}
-
-      onSlideChange={() => console.log('slide change')}
-      onSwiper={(swiper) => console.log(swiper)}
+      loop={true}
+      modules={[Navigation, Pagination, Autoplay]}
+      navigation
+      pagination={{ clickable: true }}
+      autoplay={{ delay: 3000, disableOnInteraction: false }}
     >
-{/* ========================SLIDE 1 ==============================================*/}
-        <SwiperSlide>
-      
-            <div className="hero">
-                <img src={banner1} width={100}></img>
-            </div>
-        
+      {slides.map((slide) => (
+        <SwiperSlide key={slide.id}>
+          <div className="slide-item">
+            <img src={slide.image} alt={slide.alt} />
+          </div>
         </SwiperSlide>
-{/* ===============    SLIDE 2  ==================================================  */}
-        <SwiperSlide>
-            <div className="hero">
-                <img src={banner2}></img>
-            </div>
-        </SwiperSlide>
-
-{/* =========================SLIDE 3=========================================================== */}
-      <SwiperSlide>
-        <div className="hero">
-          <img src={banner3}></img>
-        </div>
-      </SwiperSlide>
-
-{/* ============================SLIDE 4 ==================================================== */}
-
-      <SwiperSlide>
-        <div className="hero">
-          <img src={banner4}></img>
-        </div>
-        
-      </SwiperSlide>
-    
+      ))}
     </Swiper>
   );
 };
+
+export default Slider;

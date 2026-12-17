@@ -1,4 +1,4 @@
-
+/* 
 .header{
     margin-top: 0;
 }
@@ -87,10 +87,167 @@ background-color: white;
 }
 .sublayer{
 
-    /* border: solid 1px red; */
+     border: solid 1px red; 
     width: 99%;
     background-color: skyblue;
     margin-top: -440px;
     padding: 10px;
     
+} */
+
+
+.hero-section {
+  padding-top: 80px; /* Keeps spacing below your navbar */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.hero-container {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+/* --- Director Card (Left Side) --- */
+.director-card {
+  flex: 0 0 360px; /* Fixed width on large screens */
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  background-color: #131336;
+}
+
+.photo-wrapper {
+  position: relative;
+  width: 100%;
+  height: 450px;
+  overflow: hidden;
+}
+
+.photo-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.photo-wrapper:hover img {
+  transform: scale(1.06);
+  cursor: pointer;
+}
+
+.ceo-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px 16px 16px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+}
+
+.ceo-name {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.ceo-name span {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: #87ceeb; /* Skyblue accent matching your theme */
+  margin-top: 4px;
+}
+
+/* --- Slider Section (Right Side) --- */
+.slider-wrapper {
+  flex: 1;
+  min-width: 0; /* Prevents Swiper flexbox overflow bug */
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.hero-swiper,
+.slide-item {
+  width: 100%;
+  height: 450px;
+}
+
+.slide-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --- Optional CTA Button (Scoped) --- */
+.hero-btn {
+  display: inline-block;
+  border: 2px solid rgb(19, 19, 54);
+  border-right: 20px solid rgb(19, 19, 54);
+  width: 250px;
+  border-radius: 20px;
+  height: 50px;
+  background-color: skyblue;
+  color: red;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.hero-btn:hover {
+  background-color: #ffffff;
+}
+
+/* --- Tablet Responsiveness --- */
+@media (max-width: 992px) {
+  .hero-container {
+    flex-direction: column;
+  }
+
+  .director-card {
+    flex: none;
+    width: 100%;
+  }
+
+  .photo-wrapper {
+    height: 400px;
+  }
+
+  .photo-wrapper img {
+    object-position: top; /* Keeps face centered when full width */
+  }
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 576px) {
+  .hero-section {
+    padding-top: 65px;
+  }
+
+  .hero-container {
+    padding: 0 12px;
+    gap: 14px;
+  }
+
+  .photo-wrapper {
+    height: 320px;
+  }
+
+  .hero-swiper,
+  .slide-item {
+    height: 220px;
+  }
+
+  .ceo-name {
+    font-size: 16px;
+  }
 }
